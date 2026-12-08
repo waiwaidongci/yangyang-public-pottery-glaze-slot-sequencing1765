@@ -120,3 +120,54 @@ Content-Type: application/json
   "dry_minimum": 360,
   "dry_maximum": 660
 }
+
+###
+
+# 5. Expected HTTP 200 — read rack margin for a room/shift/piece
+POST {{base}}/v1/actions/read-rack-margin
+Content-Type: application/json
+
+{
+  "room": "south",
+  "piece": "bowl-C19",
+  "finish": "matte",
+  "ware_cm": 25,
+  "dry_minimum": 360,
+  "known_at": 1796680000,
+  "shift_start": 1796680600,
+  "shift_end": 1796683700
+}
+
+###
+
+# 6. Expected HTTP 200 — hold a rack from a saved plan option (replay-safe)
+POST {{base}}/v1/actions/reserve-rack-hold
+Content-Type: application/json
+Idempotency-Key: hold-bowl-c19-rack-east
+
+{
+  "hold_id": "hold-c19-east",
+  "plan_id": "fresh-match",
+  "option_id": "bench-A+rack-East",
+  "rack_id": "rack-East",
+  "actor": "desk-lin",
+  "at": 1796680060,
+  "shift_start": 1796680600,
+  "shift_end": 1796683700
+}
+
+###
+
+# 7. Expected HTTP 200 — same-shift reschedule keeps the hold identifier
+POST {{base}}/v1/actions/reschedule-rack-hold
+Content-Type: application/json
+Idempotency-Key: move-c19-to-backup
+
+{
+  "hold_id": "hold-c19-east",
+  "expected_sequence": 1,
+  "target_rack_id": "rack-Backup",
+  "actor": "desk-wei",
+  "at": 1796680080,
+  "reason": "两位前台同报一架位，同班次改排备架"
+}

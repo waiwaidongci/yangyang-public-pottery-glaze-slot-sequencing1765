@@ -44,6 +44,7 @@ service/             业务服务包
   domain/           持久化业务状态、约束和计算
     feeds.py           Compile source rows into immutable releases and activate them conditionally.
     handoffs.py        Turn one live recommendation into a reviewed handoff, booking its claim atomically.
+    holds.py           Rack margin readback, idempotent holds, same-shift rescheduling and contention rulings.
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     pottery_turnover.py Sequence a glazing bench slot and a verified rack collection handoff.
