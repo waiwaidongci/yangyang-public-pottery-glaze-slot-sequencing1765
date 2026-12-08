@@ -1,0 +1,57 @@
+{
+  "feed": "morning-feed",
+  "rows": [
+    {
+      "id": "bench-A",
+      "kind": "bench",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 42,
+      "start_at": 1796680620,
+      "end_at": 1796681200,
+      "buffer": 60,
+      "priority": 6
+    },
+    {
+      "id": "rack-East",
+      "kind": "rack",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 42,
+      "start_at": 1796681000,
+      "end_at": 1796682400,
+      "buffer": 60,
+      "priority": 6
+    },
+    {
+      "id": "rack-too-narrow",
+      "kind": "rack",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 16,
+      "start_at": 1796681000,
+      "end_at": 1796682400,
+      "buffer": 60,
+      "priority": 6
+    },
+    {
+      "id": "dirty-window",
+      "kind": "rack",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 42,
+      "start_at": 1796681500,
+      "end_at": 1796681499,
+      "buffer": 60,
+      "priority": 6
+    }
+  ]
+}

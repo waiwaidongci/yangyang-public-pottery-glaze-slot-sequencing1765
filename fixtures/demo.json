@@ -1,0 +1,268 @@
+[
+  {
+    "action": "stage-glaze-room-calendar",
+    "data": {
+      "feed": "morning-feed",
+      "rows": [
+        {
+          "id": "bench-A",
+          "kind": "bench",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 42,
+          "start_at": 1796680620,
+          "end_at": 1796681200,
+          "buffer": 60,
+          "priority": 6
+        },
+        {
+          "id": "rack-East",
+          "kind": "rack",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 42,
+          "start_at": 1796681000,
+          "end_at": 1796682400,
+          "buffer": 60,
+          "priority": 6
+        },
+        {
+          "id": "rack-too-narrow",
+          "kind": "rack",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 16,
+          "start_at": 1796681000,
+          "end_at": 1796682400,
+          "buffer": 60,
+          "priority": 6
+        },
+        {
+          "id": "dirty-window",
+          "kind": "rack",
+          "room": "south",
+          "finishes": [
+            "matte"
+          ],
+          "max_dimension": 42,
+          "start_at": 1796681500,
+          "end_at": 1796681499,
+          "buffer": 60,
+          "priority": 6
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-glaze-room-calendar",
+    "data": {
+      "feed": "morning-feed",
+      "expected_version": 0,
+      "reason": "发布当日整理过的来源目录"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "verified-1",
+      "subject": "bowl-C19",
+      "recorded_at": 1796679988,
+      "effective_at": 1796679988,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796676400
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 1
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover",
+    "data": {
+      "plan_id": "first-match",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "piece": "bowl-C19",
+      "room": "south",
+      "finish": "matte",
+      "ware_cm": 25,
+      "bench_seconds": 230,
+      "dry_minimum": 360,
+      "dry_maximum": 660
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 1
+    }
+  },
+  {
+    "action": "open-glaze-turnover",
+    "data": {
+      "plan_id": "first-match",
+      "option_id": "bench-A+rack-East",
+      "handoff": "first-review",
+      "actor": "op-lin",
+      "at": 1796680008
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "changed-2",
+      "subject": "bowl-C19",
+      "recorded_at": 1796680020,
+      "effective_at": 1796680020,
+      "state": {
+        "kind": "piece",
+        "status": "hold",
+        "ready_at": 1796676400
+      },
+      "expected_event": 1
+    },
+    "expect": {
+      "event": 2
+    }
+  },
+  {
+    "action": "recheck-proposal",
+    "data": {
+      "plan_id": "first-match",
+      "option_id": "bench-A+rack-East",
+      "known_at": 1796680023
+    },
+    "expect": {
+      "validity": "no_longer_recommended"
+    }
+  },
+  {
+    "action": "review-glaze-turnover",
+    "data": {
+      "handoff": "first-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680025,
+      "note": "复核本地状态和候选承诺"
+    },
+    "error": 409
+  },
+  {
+    "action": "recommend-glaze-turnover",
+    "data": {
+      "plan_id": "blocked-match",
+      "known_at": 1796680026,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "piece": "bowl-C19",
+      "room": "south",
+      "finish": "matte",
+      "ware_cm": 25,
+      "bench_seconds": 230,
+      "dry_minimum": 360,
+      "dry_maximum": 660
+    },
+    "expect": {
+      "status": "no_match"
+    }
+  },
+  {
+    "action": "record-clay-piece-progress",
+    "data": {
+      "fact_id": "restored-3",
+      "subject": "bowl-C19",
+      "recorded_at": 1796680045,
+      "effective_at": 1796680045,
+      "state": {
+        "kind": "piece",
+        "status": "ready",
+        "ready_at": 1796676400
+      },
+      "expected_event": 2
+    },
+    "expect": {
+      "event": 3
+    }
+  },
+  {
+    "action": "recommend-glaze-turnover",
+    "data": {
+      "plan_id": "fresh-match",
+      "known_at": 1796680050,
+      "start_at": 1796680600,
+      "end_at": 1796683700,
+      "piece": "bowl-C19",
+      "room": "south",
+      "finish": "matte",
+      "ware_cm": 25,
+      "bench_seconds": 230,
+      "dry_minimum": 360,
+      "dry_maximum": 660
+    },
+    "expect": {
+      "status": "recommendations"
+    }
+  },
+  {
+    "action": "open-glaze-turnover",
+    "data": {
+      "plan_id": "fresh-match",
+      "option_id": "bench-A+rack-East",
+      "handoff": "fresh-review",
+      "actor": "op-lin",
+      "at": 1796680051
+    },
+    "expect": {
+      "state": "review"
+    }
+  },
+  {
+    "action": "review-glaze-turnover",
+    "data": {
+      "handoff": "fresh-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680052,
+      "note": "复核本地状态和候选承诺"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "review-glaze-turnover",
+    "data": {
+      "handoff": "fresh-review",
+      "expected_sequence": 2,
+      "action": "complete",
+      "actor": "op-mira",
+      "at": 1796683700,
+      "note": "核对交接结果，完结本单"
+    },
+    "expect": {
+      "state": "completed",
+      "sequence": 3
+    }
+  }
+]

@@ -1,0 +1,122 @@
+@base = http://127.0.0.1:19810
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-glaze-room-calendar
+Content-Type: application/json
+
+{
+  "feed": "morning-feed",
+  "rows": [
+    {
+      "id": "bench-A",
+      "kind": "bench",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 42,
+      "start_at": 1796680620,
+      "end_at": 1796681200,
+      "buffer": 60,
+      "priority": 6
+    },
+    {
+      "id": "rack-East",
+      "kind": "rack",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 42,
+      "start_at": 1796681000,
+      "end_at": 1796682400,
+      "buffer": 60,
+      "priority": 6
+    },
+    {
+      "id": "rack-too-narrow",
+      "kind": "rack",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 16,
+      "start_at": 1796681000,
+      "end_at": 1796682400,
+      "buffer": 60,
+      "priority": 6
+    },
+    {
+      "id": "dirty-window",
+      "kind": "rack",
+      "room": "south",
+      "finishes": [
+        "matte"
+      ],
+      "max_dimension": 42,
+      "start_at": 1796681500,
+      "end_at": 1796681499,
+      "buffer": 60,
+      "priority": 6
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-glaze-room-calendar
+Content-Type: application/json
+
+{
+  "feed": "morning-feed",
+  "expected_version": 0,
+  "reason": "发布当日整理过的来源目录"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/record-clay-piece-progress
+Content-Type: application/json
+
+{
+  "fact_id": "verified-1",
+  "subject": "bowl-C19",
+  "recorded_at": 1796679988,
+  "effective_at": 1796679988,
+  "state": {
+    "kind": "piece",
+    "status": "ready",
+    "ready_at": 1796676400
+  },
+  "expected_event": 0
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/recommend-glaze-turnover
+Content-Type: application/json
+
+{
+  "plan_id": "first-match",
+  "known_at": 1796680000,
+  "start_at": 1796680600,
+  "end_at": 1796683700,
+  "piece": "bowl-C19",
+  "room": "south",
+  "finish": "matte",
+  "ware_cm": 25,
+  "bench_seconds": 230,
+  "dry_minimum": 360,
+  "dry_maximum": 660
+}
